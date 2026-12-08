@@ -100,43 +100,50 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 ),
                 const SizedBox(height: 8),
                 Expanded(
-                  child: entries.isEmpty
-                      ? EmptyState(
-                          icon: Icons.history_rounded,
-                          title: _search.text.isEmpty ? 'No history yet' : 'No matches',
-                          message: _search.text.isEmpty
-                              ? 'Codes you create, scan or repair show up here.'
-                              : 'Try a different search or filter.',
-                        )
-                      : ListView.builder(
-                          padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                          itemCount: entries.length,
-                          itemBuilder: (context, index) {
-                            final entry = entries[index];
-                            return Padding(
-                              padding: const EdgeInsets.only(bottom: 10),
-                              child: Dismissible(
-                                key: ValueKey(entry.id),
-                                direction: DismissDirection.endToStart,
-                                background: Container(
-                                  alignment: Alignment.centerRight,
-                                  padding: const EdgeInsets.only(right: 24),
-                                  decoration: BoxDecoration(
-                                    color: scheme.errorContainer,
-                                    borderRadius: BorderRadius.circular(20),
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 220),
+                    switchInCurve: Curves.easeOutCubic,
+                    switchOutCurve: Curves.easeIn,
+                    child: entries.isEmpty
+                        ? EmptyState(
+                            key: const ValueKey('empty'),
+                            icon: Icons.history_rounded,
+                            title: _search.text.isEmpty ? 'No history yet' : 'No matches',
+                            message: _search.text.isEmpty
+                                ? 'Codes you create, scan or repair show up here.'
+                                : 'Try a different search or filter.',
+                          )
+                        : ListView.builder(
+                            key: const ValueKey('list'),
+                            padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                            itemCount: entries.length,
+                            itemBuilder: (context, index) {
+                              final entry = entries[index];
+                              return Padding(
+                                padding: const EdgeInsets.only(bottom: 10),
+                                child: Dismissible(
+                                  key: ValueKey(entry.id),
+                                  direction: DismissDirection.endToStart,
+                                  background: Container(
+                                    alignment: Alignment.centerRight,
+                                    padding: const EdgeInsets.only(right: 24),
+                                    decoration: BoxDecoration(
+                                      color: scheme.errorContainer,
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
+                                    child: Icon(Icons.delete_outline_rounded, color: scheme.onErrorContainer),
                                   ),
-                                  child: Icon(Icons.delete_outline_rounded, color: scheme.onErrorContainer),
+                                  onDismissed: (_) => widget.history.remove(entry.id),
+                                  child: _HistoryTile(
+                                    entry: entry,
+                                    onTap: () => showEntryDetails(context, entry, widget.history),
+                                    onFavorite: () => widget.history.toggleFavorite(entry.id),
+                                  ),
                                 ),
-                                onDismissed: (_) => widget.history.remove(entry.id),
-                                child: _HistoryTile(
-                                  entry: entry,
-                                  onTap: () => showEntryDetails(context, entry, widget.history),
-                                  onFavorite: () => widget.history.toggleFavorite(entry.id),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
+                              );
+                            },
+                          ),
+                  ),
                 ),
               ],
             );

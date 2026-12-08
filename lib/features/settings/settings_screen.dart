@@ -69,9 +69,12 @@ class SettingsScreen extends StatelessWidget {
                                 color: AppTheme.seeds[i],
                                 shape: BoxShape.circle,
                               ),
-                              child: settings.seedIndex == i
-                                  ? const Icon(Icons.check_rounded, color: Colors.white)
-                                  : null,
+                              child: AnimatedScale(
+                                scale: settings.seedIndex == i ? 1 : 0,
+                                duration: const Duration(milliseconds: 200),
+                                curve: Curves.easeOutBack,
+                                child: const Icon(Icons.check_rounded, color: Colors.white),
+                              ),
                             ),
                           ),
                         ),

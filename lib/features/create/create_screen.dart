@@ -182,42 +182,73 @@ class _CreateScreenState extends State<CreateScreen> {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(24),
                   ),
-                  child: payload.isEmpty
-                      ? SizedBox(
-                          width: 200,
-                          height: 200,
-                          child: Icon(Icons.qr_code_2_rounded, size: 96, color: scheme.outlineVariant),
-                        )
-                      : QrImageView(
-                          data: payload,
-                          version: QrVersions.auto,
-                          size: 200,
-                          errorCorrectionLevel: _level,
-                          backgroundColor: Colors.white,
-                          eyeStyle: const QrEyeStyle(
-                            eyeShape: QrEyeShape.square,
-                            color: Colors.black,
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 220),
+                    switchInCurve: Curves.easeOutCubic,
+                    switchOutCurve: Curves.easeIn,
+                    child: payload.isEmpty
+                        ? SizedBox(
+                            key: const ValueKey('placeholder'),
+                            width: 200,
+                            height: 200,
+                            child: Icon(Icons.qr_code_2_rounded, size: 96, color: scheme.outlineVariant),
+                          )
+                        : QrImageView(
+                            key: const ValueKey('code'),
+                            data: payload,
+                            version: QrVersions.auto,
+                            size: 200,
+                            errorCorrectionLevel: _level,
+                            backgroundColor: Colors.white,
+                            eyeStyle: const QrEyeStyle(
+                              eyeShape: QrEyeShape.square,
+                              color: Colors.black,
+                            ),
+                            dataModuleStyle: const QrDataModuleStyle(
+                              dataModuleShape: QrDataModuleShape.square,
+                              color: Colors.black,
+                            ),
                           ),
-                          dataModuleStyle: const QrDataModuleStyle(
-                            dataModuleShape: QrDataModuleShape.square,
-                            color: Colors.black,
-                          ),
-                        ),
+                  ),
                 ),
               ),
             ),
           ),
           const SizedBox(height: 20),
-          for (final spec in _fields[_format]!) ...[
-            TextField(
-              controller: _controllerFor(spec.key),
-              keyboardType: spec.keyboard,
-              maxLines: spec.maxLines,
-              onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(labelText: spec.label, hintText: spec.hint),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 240),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeIn,
+            layoutBuilder: (currentChild, previousChildren) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final child in previousChildren) IgnorePointer(child: child),
+                if (currentChild != null) currentChild,
+              ],
             ),
-            const SizedBox(height: 12),
-          ],
+            transitionBuilder: (child, animation) => FadeTransition(
+              opacity: animation,
+              child: SlideTransition(
+                position: Tween(begin: const Offset(0, 0.03), end: Offset.zero).animate(animation),
+                child: child,
+              ),
+            ),
+            child: Column(
+              key: ValueKey(_format),
+              children: [
+                for (final spec in _fields[_format]!) ...[
+                  TextField(
+                    controller: _controllerFor(spec.key),
+                    keyboardType: spec.keyboard,
+                    maxLines: spec.maxLines,
+                    onChanged: (_) => setState(() {}),
+                    decoration: InputDecoration(labelText: spec.label, hintText: spec.hint),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+              ],
+            ),
+          ),
           const SizedBox(height: 8),
           Text('Error correction', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
@@ -239,10 +270,12 @@ class _CreateScreenState extends State<CreateScreen> {
             ],
           ),
           const SizedBox(height: 24),
-          FilledButton.icon(
-            onPressed: _save,
-            icon: const Icon(Icons.bookmark_add_rounded),
-            label: const Text('Save to history'),
+          PressableScale(
+            child: FilledButton.icon(
+              onPressed: _save,
+              icon: const Icon(Icons.bookmark_add_rounded),
+              label: const Text('Save to history'),
+            ),
           ),
         ],
       ),
