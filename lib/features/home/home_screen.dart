@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../../core/utils/time_ago.dart';
 import '../../core/widgets/expressive.dart';

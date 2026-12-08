@@ -1,4 +1,4 @@
-﻿import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:qr_studio/data/models/qr_entry.dart';
 import 'package:qr_studio/data/repositories/history_repository.dart';

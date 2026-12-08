@@ -1,4 +1,4 @@
-﻿package com.qrstudio
+package com.qrstudio
 
 import io.flutter.embedding.android.FlutterActivity
 
