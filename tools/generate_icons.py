@@ -1,4 +1,4 @@
-"""Regenerates the WeQr launcher icons.
+﻿"""Regenerates the QR Studio launcher icons.
 
 Usage:
     python tools/generate_icons.py android/app/src/main/res

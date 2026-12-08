@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -128,9 +128,9 @@ class _CreateScreenState extends State<CreateScreen> {
     final data = await image.toByteData(format: ui.ImageByteFormat.png);
     if (data == null) return;
     final directory = await getTemporaryDirectory();
-    final file = File('${directory.path}/weqr_${DateTime.now().millisecondsSinceEpoch}.png');
+    final file = File('${directory.path}/qrstudio_${DateTime.now().millisecondsSinceEpoch}.png');
     await file.writeAsBytes(data.buffer.asUint8List());
-    await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], text: 'Made with WeQr'));
+    await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], text: 'Made with QR Studio'));
   }
 
   @override

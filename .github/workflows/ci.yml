@@ -1,4 +1,4 @@
-name: CI
+﻿name: CI
 
 on:
   push:
@@ -41,11 +41,11 @@ jobs:
           for f in app-*-release.apk; do
             abi="${f#app-}"
             abi="${abi%-release.apk}"
-            mv "$f" "WeQr-$abi.apk"
+            mv "$f" "QRStudio-$abi.apk"
           done
 
       - uses: actions/upload-artifact@v4
         with:
-          name: weqr-apk
+          name: qrstudio-apk
           path: build/app/outputs/flutter-apk/*.apk
           if-no-files-found: error

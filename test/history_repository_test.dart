@@ -1,7 +1,7 @@
-import 'package:flutter_test/flutter_test.dart';
+﻿import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:weqr/data/models/qr_entry.dart';
-import 'package:weqr/data/repositories/history_repository.dart';
+import 'package:qr_studio/data/models/qr_entry.dart';
+import 'package:qr_studio/data/repositories/history_repository.dart';
 
 QrEntry entry(String id, {DateTime? at}) => QrEntry(
       id: id,
@@ -48,12 +48,12 @@ void main() {
       id: 'scan',
       kind: EntryKind.scanned,
       format: 'Scanned',
-      content: 'https://weqr.app',
-      label: 'weqr.app',
+      content: 'https://qrstudio.app',
+      label: 'qrstudio.app',
       createdAt: DateTime(2026, 3, 1),
     ));
 
-    expect(repo.search('weqr').single.id, 'scan');
+    expect(repo.search('qrstudio').single.id, 'scan');
     expect(repo.search('content').single.id, 'a');
     expect(repo.search('', kind: EntryKind.scanned).single.id, 'scan');
   });

@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// App-wide preferences: theme mode and seed color.
 class SettingsRepository extends ChangeNotifier {
   SettingsRepository._(this._prefs);
 
-  static const _themeKey = 'weqr.settings.themeMode.v1';
-  static const _seedKey = 'weqr.settings.seedIndex.v1';
+  static const _themeKey = 'qrstudio.settings.themeMode.v1';
+  static const _seedKey = 'qrstudio.settings.seedIndex.v1';
 
   final SharedPreferences _prefs;
 

@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -9,7 +9,7 @@ import '../models/qr_entry.dart';
 class HistoryRepository extends ChangeNotifier {
   HistoryRepository._(this._prefs, this._entries);
 
-  static const _key = 'weqr.history.v1';
+  static const _key = 'qrstudio.history.v1';
   static const _maxEntries = 500;
 
   final SharedPreferences _prefs;

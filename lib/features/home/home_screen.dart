@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../../core/utils/time_ago.dart';
 import '../../core/widgets/expressive.dart';
@@ -36,7 +36,7 @@ class HomeScreen extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: Text('WeQr', style: theme.textTheme.displaySmall),
+                      child: Text('QR Studio', style: theme.textTheme.displaySmall),
                     ),
                     IconButton.filledTonal(
                       tooltip: 'Settings',
@@ -254,7 +254,7 @@ class _RecentTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${entry.format} · ${timeAgo(entry.createdAt)}',
+                  '${entry.format} Â· ${timeAgo(entry.createdAt)}',
                   style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
                 ),
               ],

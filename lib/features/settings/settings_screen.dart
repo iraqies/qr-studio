@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/expressive.dart';
@@ -93,9 +93,9 @@ class SettingsScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('WeQr', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+                        Text('QR Studio', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
                         Text(
-                          'Version 1.0.0 · Material 3 Expressive',
+                          'Version 1.1.0 Â· Material 3 Expressive',
                           style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                         ),
                       ],

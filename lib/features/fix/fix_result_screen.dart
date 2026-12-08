@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -35,9 +35,9 @@ class _FixResultScreenState extends State<FixResultScreen> {
 
   Future<void> _share() async {
     final directory = await getTemporaryDirectory();
-    final file = File('${directory.path}/weqr_fixed_${DateTime.now().millisecondsSinceEpoch}.jpg');
+    final file = File('${directory.path}/qrstudio_fixed_${DateTime.now().millisecondsSinceEpoch}.jpg');
     await file.writeAsBytes(widget.fixedJpeg);
-    await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], text: 'Repaired with WeQr'));
+    await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], text: 'Repaired with QR Studio'));
   }
 
   @override
@@ -127,7 +127,7 @@ class _FixResultScreenState extends State<FixResultScreen> {
                     style: theme.textTheme.bodyMedium,
                   ),
                 ),
-                PillTag(label: '${widget.width}×${widget.height}'),
+                PillTag(label: '${widget.width}Ã—${widget.height}'),
               ],
             ),
           ),

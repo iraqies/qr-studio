@@ -1,4 +1,4 @@
-# WeQr
+﻿# QR Studio
 
 Every QR code, one place. Create, scan, repair and keep your QR codes with a Material 3 Expressive interface.
 

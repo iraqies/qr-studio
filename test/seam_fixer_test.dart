@@ -1,7 +1,7 @@
-import 'dart:typed_data';
+﻿import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:weqr/features/fix/seam_fixer.dart';
+import 'package:qr_studio/features/fix/seam_fixer.dart';
 
 GrayFrame blankFrame({int width = 240, int height = 240, int background = 200}) {
   final pixels = Uint8List(width * height)..fillRange(0, width * height, background);

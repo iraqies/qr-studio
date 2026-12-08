@@ -1,8 +1,8 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:image/image.dart' as img;
 
-import 'package:weqr/features/fix/seam_fixer.dart';
+import 'package:qr_studio/features/fix/seam_fixer.dart';
 
 /// Runs the QR seam repair on a photo and writes a repaired preview.
 ///

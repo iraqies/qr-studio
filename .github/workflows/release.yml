@@ -1,4 +1,4 @@
-name: Release
+﻿name: Release
 
 on:
   push:
@@ -40,7 +40,7 @@ jobs:
           for f in app-*-release.apk; do
             abi="${f#app-}"
             abi="${abi%-release.apk}"
-            mv "$f" "WeQr-$abi.apk"
+            mv "$f" "QRStudio-$abi.apk"
           done
 
       - name: Publish
