@@ -34,6 +34,15 @@ jobs:
       - name: Build APK
         run: flutter build apk --release --split-per-abi
 
+      - name: Rename APKs
+        run: |
+          cd build/app/outputs/flutter-apk
+          for f in app-*-release.apk; do
+            abi="${f#app-}"
+            abi="${abi%-release.apk}"
+            mv "$f" "WeQr-$abi.apk"
+          done
+
       - name: Publish
         uses: softprops/action-gh-release@v2
         with:
